@@ -33,30 +33,49 @@ You can look at it [here](https://desolate-badlands-67931.herokuapp.com)
 
 ## 🚀 Getting Started
 
-To get a local copy up and running follow these simple example steps.
-
 ### Clone
 
 ```sh
-git git@github.com:stratospherique/odin-facebook.git
+git clone git@github.com:stratospherique/odin-facebook.git
 cd odin-facebook
 ```
 
-### Install
+### Run with Docker (recommended)
+
+Requires Docker Desktop with the Compose plugin.
+
+```sh
+docker compose up -d --build
+```
+
+Open <http://localhost:3000>. The web container waits for PostgreSQL, creates and migrates the database, then starts Rails on port 3000.
+
+Useful commands:
+
+```sh
+docker compose logs -f web                              # follow app logs
+docker compose exec web bundle exec rails console       # Rails console
+docker compose exec -e RAILS_ENV=test web bundle exec rspec  # tests
+docker compose down                                     # stop (keeps the database)
+```
+
+The database lives in the `postgres_data` volume; use `docker compose down -v` to delete it.
+
+### Run without Docker
+
+Requires Ruby 2.7+ and PostgreSQL.
 
 ```sh
 bundle install
+bundle exec rails db:create db:migrate
+bundle exec rails s
 ```
 
-### Usage (ENV==Dev)
-
-```sh
-rails s
-```
+Set `DATABASE_HOST`, `DATABASE_USERNAME`, and `DATABASE_PASSWORD` if your local PostgreSQL credentials differ from the defaults in `config/database.yml`.
 
 ## Tests (Models + controllers + views)
 ```sh
-rspec
+bundle exec rspec
 ```
 
 ## Author
