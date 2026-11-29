@@ -1,5 +1,6 @@
 {
   "name": "odin-facebook",
   "private": true,
-  "dependencies": {}
+  "dependencies": {},
+  "version": "1.0"
 }

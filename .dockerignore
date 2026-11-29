@@ -1,0 +1,11 @@
+.git
+.bundle
+.antigravitycli
+log/*
+tmp/*
+!tmp/keep
+public/assets
+node_modules
+docker-compose.yml
+Dockerfile
+.dockerignore
